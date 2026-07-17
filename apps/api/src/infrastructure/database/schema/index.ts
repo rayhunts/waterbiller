@@ -1,6 +1,7 @@
 import { users } from "./user";
+import { refreshTokens } from "./refresh-token";
 
-export { users };
+export { users, refreshTokens };
 
-export const table = { users } as const;
+export const table = { users, refreshTokens } as const;
 export type Table = typeof table;

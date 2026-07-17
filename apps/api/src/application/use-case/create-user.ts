@@ -14,7 +14,7 @@ export class CreateUserUseCase {
       throw new Error("User already exists with this email");
     }
 
-    const user = new User({ email, name: input.name });
+    const user = new User({ email, name: input.name, passwordHash: input.passwordHash });
     const saved = await this.userRepo.create(user);
 
     return {

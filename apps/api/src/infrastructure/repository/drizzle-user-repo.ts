@@ -14,6 +14,7 @@ export class DrizzleUserRepo implements IUserRepository {
       id: user.id,
       email: user.email.value,
       name: user.name,
+      passwordHash: user.passwordHash,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     }).returning();
@@ -41,6 +42,7 @@ export class DrizzleUserRepo implements IUserRepository {
       id: row.id,
       email: Email.create(row.email),
       name: row.name,
+      passwordHash: row.passwordHash,
       createdAt: row.createdAt ?? undefined,
       updatedAt: row.updatedAt ?? undefined,
     });

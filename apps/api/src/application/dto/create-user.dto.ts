@@ -1,6 +1,7 @@
 export interface CreateUserInput {
   email: string;
   name: string;
+  passwordHash: string;
 }
 
 export interface UserResponse {

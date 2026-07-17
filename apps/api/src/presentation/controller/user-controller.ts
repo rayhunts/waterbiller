@@ -9,13 +9,18 @@ export function userController(userRepo: IUserRepository) {
   return new Elysia({ prefix: "/users" })
     .post(
       "/",
-      async ({ body }) => {
-        return await createUserUseCase.execute(body);
+      async (ctx: any) => {
+        return await createUserUseCase.execute({
+          email: ctx.body.email,
+          name: ctx.body.name,
+          passwordHash: await Bun.password.hash(ctx.body.password),
+        });
       },
       {
         body: t.Object({
           email: db.insert.user.email,
           name: db.insert.user.name,
+          password: t.String({ minLength: 8 }),
         }),
       },
     )

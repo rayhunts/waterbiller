@@ -9,6 +9,7 @@ export const db = {
       user: createInsertSchema(table.users, {
         email: t.String({ format: "email" }),
       }),
+      refreshToken: createInsertSchema(table.refreshTokens),
     },
     "insert",
   ),
@@ -17,6 +18,7 @@ export const db = {
       user: createSelectSchema(table.users, {
         email: t.String({ format: "email" }),
       }),
+      refreshToken: createSelectSchema(table.refreshTokens),
     },
     "select",
   ),
