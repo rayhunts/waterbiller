@@ -1,0 +1,19 @@
+{
+  "name": "waterbiller",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun -F '*' dev",
+    "clean:packages": "rm -rf node_modules apps/*/node_modules bun.lock",
+    "reinstall": "bun run clean:packages && bun install"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
