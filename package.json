@@ -10,8 +10,7 @@
     "reinstall": "bun run clean:packages && bun install"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "concurrently": "^9"
+    "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^5"
